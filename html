@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SFI Engineering Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="main-container">
+    
+    <div class="header-logo">
+      <a href="https://www.sunfirst.com.hk/tc/" target="_blank">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAX0AAAA/CAYAAAAMnhiCAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2hpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo4QzEwMTJBMDBCMzNFNDExQkFCQUUwQkMwNzg0NjVCRiIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDo3QUEwM0VGRUE2MEYxMUU0OTFDRUUxNDg5OUNCMTMwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDo3QUEwM0VGREE2MEYxMUU0OTFDRUUxNDg5OUNCMTMwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M2IChNYWNpbnRvc2gpIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6NzA2MDMzQzY0MzIwNjgxMTgwODM4NTg4NUZBNkM2QTgiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6OEMxMDEyQTAwQjMzRTQxMUJBQkFFMEJDMDc4NDY1QkYiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz44cY3xAAAVk0lEQVR42uxdP5PbuBXHeraPmSopbiLLH8C+oftbT6Qi1fkKbZc5u5FK25XUnd1Jle1y1dw66awiviqFlLm93prb+wBWdJMiqUzfJ9jged8zn7AACZIAKa3wm6G1pigSAIHf+4OHhwORgy9a45vy44U8HsjjpiiOj/J4/p/16KXNxVWfJ59zIO9xJP/80eLyM3n9fbGFuLi4EAEBAQGuccOCgIE8H5YkfIG/eyHv9cKC8O/Kj39XeN5Hz9cHBAQE7DQOc74Hwr9rQZyn8jjKufaJJPVXUrNeZxD+jzlkD799nfN9EfwSukBAQEAg/UsSfmhB+ICnkshP0SpIcq59DNcbLIp/5BA+CJcv5bNstPO74dUGBAQEXEWWe+dry3u8hX8qkvETebTynmP5DCHKu6ICAgIC9pb0H9jcoAAR51kAefjVQ/3PQhcICAgIpG+P86oFwEgb15r578KrDQgICLiKQwMR25KwquXfL3g94MiDVh5備" alt="Sun First International Logo">
+      </a>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(event, 'tab-tank')">1. Fixed Tank</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-vfd-tank')">2. VFD Tank</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-pump')">3. Pump Power</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-pipe')">4. Velocity</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-bs5306')">5. BS5306 Orifice</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-orifice')">6. Gen. Orifice</button>
+    </div>
+
+    <div class="calculator-card">
+      
+      <div id="tab-tank" class="tab-content active">
+        <h2>Fixed Speed Vessel Sizing</h2>
+        <div class="formula-display">
+          <strong>Formulas</strong><br>
+          V = (16.5 &times; Q<sub>max</sub> &times; P<sub>o(abs)</sub> &times; P<sub>i(abs)</sub>) / [a &times; (P<sub>o</sub> - P<sub>i</sub>) &times; P<sub>p(abs)</sub>]<br>
+          &Delta;V (Usable) = V &times; P<sub>p(abs)</sub> &times; [1/P<sub>i(abs)</sub> - 1/P<sub>o(abs)</sub>]
+        </div>
+
+        <label for="qmax">Maximum Flow Rate (Qmax):</label>
+        <div class="input-group">
+          <input type="number" id="qmax" placeholder="e.g., 5">
+          <select id="qmax-unit">
+            <option value="L_sec">L/sec</option>
+            <option value="L_min">L/min</option>
+            <option value="m3_h">m³/h</option>
+          </select>
+        </div>
+        
+        <label for="po">Cut-out Pressure Po (Gauge):</label>
+        <div class="input-group">
+          <input type="number" id="po" step="0.1" placeholder="e.g., 3">
+          <select id="po-unit">
+            <option value="bar">Bar</option>
+            <option value="psi">psi</option>
+            <option value="mpa">MPa</option>
+          </select>
+        </div>
+        
+        <label for="pi">Cut-in Pressure Pi (Gauge):</label>
+        <div class="input-group">
+          <input type="number" id="pi" step="0.1" placeholder="e.g., 2">
+          <select id="pi-unit">
+            <option value="bar">Bar</option>
+            <option value="psi">psi</option>
+            <option value="mpa">MPa</option>
+          </select>
+        </div>
+        
+        <label for="pp">Pre-charge Pressure Pp (Gauge):</label>
+        <div class="input-group">
+          <input type="number" id="pp" step="0.1" placeholder="e.g., 1.5">
+          <select id="pp-unit">
+            <option value="bar">Bar</option>
+            <option value="psi">psi</option>
+            <option value="mpa">MPa</option>
+          </select>
+        </div>
+        
+        <label for="starts">Pump Starts/Stops per hour (a):</label>
+        <input class="single-input" type="number" id="starts" placeholder="e.g., 24">
+        
+        <button class="calc-btn" onclick="calculateVolume()">Calculate Size</button>
+        <div class="result" id="result-box-tank">Waiting for calculation...</div>
+        <div class="recommendation" id="recommendation-box">
+          Standard Vessel Selection:<br>
+          <span id="standard-size" class="highlight-output">-</span>
+        </div>
+      </div>
+
+      <div id="tab-vfd-tank" class="tab-content">
+        <h2>VFD Pressure Vessel Sizing</h2>
+        <div class="vfd-alert">
+          <strong>Note:</strong> 此公式只供參考，實際需要變頻器供應商確定。<br>
+          <span class="sub-alert">(This formula is for reference only; actual requirements must be confirmed by the VFD supplier.)</span>
+        </div>
+        <div class="formula-display">
+          <strong>Formulas</strong><br>
+          &Delta;V (Usable) = Q &times; T<br>
+          V = &Delta;V &times; [(P<sub>o</sub> + 1) / (P<sub>o</sub> - P<sub>i</sub>)]
+        </div>
+
+        <label for="vfd-q">Design Flow Rate (Q):</label>
+        <div class="input-group">
+          <input type="number" id="vfd-q" placeholder="e.g., 2.4">
+          <select id="vfd-q-unit">
+            <option value="L_sec">L/sec</option>
+            <option value="L_min">L/min</option>
+            <option value="m3_h">m³/h</option>
+          </select>
+        </div>
+        
+        <label for="vfd-t">Estimated Time T (sec):</label>
+        <div class="note">* Estimated time for water running from pump to discharge point</div>
+        <input class="single-input" type="number" id="vfd-t" placeholder="e.g., 10">
+        
+        <label for="vfd-po">Constant Working Pressure Po (Gauge):</label>
+        <div class="input-group">
+          <input type="number" id="vfd-po" step="0.1" placeholder="e.g., 3">
+          <select id="vfd-po-unit">
+            <option value="bar">Bar</option>
+            <option value="psi">psi</option>
+            <option value="mpa">MPa</option>
+          </select>
+        </div>
+        
+        <label for="vfd-pi">Minimum Working Pressure Pi (Gauge):</label>
+        <div class="input-group">
+          <input type="number" id="vfd-pi" step="0.1" placeholder="e.g., 2">
+          <select id="vfd-pi-unit">
+            <option value="bar">Bar</option>
+            <option value="psi">psi</option>
+            <option value="mpa">MPa</option>
+          </select>
+        </div>
+        
+        <button class="calc-btn" onclick="calculateVFDTank()">Calculate VFD Size</button>
+        <div class="result" id="result-box-vfd">Waiting for calculation...</div>
+        <div class="recommendation" id="recommendation-box-vfd">
+          Standard Vessel Selection:<br>
+          <span id="standard-size-vfd" class="highlight-output">-</span>
+        </div>
+      </div>
+
+      <div id="tab-pump" class="tab-content">
+        <h2>Pump Shaft Power (kW)</h2>
+        <div class="formula-display">
+          <strong>Formula</strong><br>
+          P = (Q &times; H) / (367 &times; &eta;)<br>
+          <span class="sub-alert">* Where Q is in m³/h and &eta; is efficiency</span>
+        </div>
+
+        <label for="pump-q">Flow Rate (Q):</label>
+        <div class="input-group">
+          <input type="number" id="pump-q" placeholder="e.g., 14">
+          <select id="pump-q-unit">
+            <option value="m3_h">m³/h</option>
+            <option value="L_sec">L/sec</option>
+            <option value="L_min">L/min</option>
+          </select>
+        </div>
+        
+        <label for="pump-h">Total Head (H):</label>
+        <div class="input-group">
+          <input type="number" id="pump-h" placeholder="e.g., 30">
+          <select id="pump-h-unit">
+            <option value="m">m</option>
+            <option value="ft">ft</option>
+          </select>
+        </div>
+        
+        <label for="pump-eff">Pump Efficiency η (%):</label>
+        <input class="single-input" type="number" id="pump-eff" placeholder="e.g., 75">
+        
+        <button class="calc-btn" onclick="calculatePumpPower()">Calculate Power</button>
+        <div class="result" id="result-box-pump">Waiting for calculation...</div>
+      </div>
+
+      <div id="tab-pipe" class="tab-content">
+        <h2>Pipe Velocity (m/s)</h2>
+        <div class="formula-display">
+          <strong>Formula</strong><br>
+          v = Q / A<br>
+          A = &pi; &times; (D / 2)<sup>2</sup>
+        </div>
+
+        <label for="pipe-q">Flow Rate (Q):</label>
+        <div class="input-group">
+          <input type="number" id="pipe-q" placeholder="e.g., 2">
+          <select id="pipe-q-unit">
+            <option value="L_sec">L/sec</option>
+            <option value="L_min">L/min</option>
+            <option value="m3_h">m³/h</option>
+          </select>
+        </div>
+        
+        <label for="pipe-d">Internal Pipe Diameter (D):</label>
+        <div class="input-group">
+          <input type="number" id="pipe-d" placeholder="e.g., 50">
+          <select id="pipe-d-unit">
+            <option value="mm">mm</option>
+            <option value="inch">inch</option>
+          </select>
+        </div>
+        
+        <button class="calc-btn" onclick="calculateVelocity()">Calculate Velocity</button>
+        <div class="result" id="result-box-pipe">Waiting for calculation...</div>
+      </div>
+
+      <div id="tab-bs5306" class="tab-content">
+        <h2>BS 5306-2:1990 Orifice Sizing</h2>
+        <div class="formula-display">
+          <strong>Formulas</strong><br>
+          Loss (P<sub>x</sub>) = P<sub>1</sub> - P<sub>2</sub><br>
+          &le;65mm Pipe: P<sub>o</sub> = P<sub>x</sub> &times; (500 / Q)<sup>2</sup><br>
+          &gt;65mm Pipe: P<sub>o</sub> = P<sub>x</sub> &times; (5000 / Q)<sup>2</sup><br>
+          K Factor = Q / &radic;P<sub>x</sub>
+        </div>
+
+        <label for="bs-q">Flow Rate (Qmax):</label>
+        <div class="input-group">
+          <input type="number" id="bs-q" placeholder="e.g., 3100">
+          <select id="bs-q-unit">
+            <option value="L_min">L/min</option>
+            <option value="L_sec">L/sec</option>
+            <option value="m3_h">m³/h</option>
+          </select>
+        </div>
+        
+        <label for="bs-pipe">Pipe Nominal Bore / Outlet Size (mm):</label>
+        <select id="bs-pipe" class="single-input">
+          <option value="50">50 mm</option>
+          <option value="65">65 mm</option>
+          <option value="80" selected>80 mm</option>
+          <option value="100">100 mm</option>
+          <option value="150">150 mm</option>
+          <option value="200">200 mm</option>
+        </select>
+        
+        <label for="bs-p1">Pump Head (P1):</label>
+        <div class="input-group">
+          <input type="number" id="bs-p1" step="0.1" placeholder="e.g., 11.7">
+          <select id="bs-p1-unit">
+            <option value="bar">Bar</option>
+            <option value="psi">psi</option>
+            <option value="mpa">MPa</option>
+          </select>
+        </div>
+        
+        <label for="bs-p2">Orifice Head (P2):</label>
+        <div class="input-group">
+          <input type="number" id="bs-p2" step="0.1" placeholder="e.g., 7.36">
+          <select id="bs-p2-unit">
+            <option value="bar">Bar</option>
+            <option value="psi">psi</option>
+            <option value="mpa">MPa</option>
+          </select>
+        </div>
+        
+        <button class="calc-btn" onclick="calculateBS5306()">Calculate Orifice Size</button>
+        <div class="result" id="result-box-bs5306">Waiting for calculation...</div>
+      </div>
+
+      <div id="tab-orifice" class="tab-content">
+        <h2>General Orifice Plate Sizing</h2>
+        <div class="alert-note">
+          <strong>Note:</strong> The calculation applies to orifices where the orifice diameter is less than 0.3 of the pipe size.
+        </div>
+        <div class="formula-display">
+          <strong>Formula</strong><br>
+          Q = C<sub>d</sub> &times; A &times; &radic;(2&Delta;P / &rho;)
+        </div>
+        
+        <label for="orifice-q">Flow Rate (Q):</label>
+        <div class="input-group">
+          <input type="number" id="orifice-q" placeholder="e.g., 5">
+          <select id="orifice-q-unit">
+            <option value="L_sec">L/sec</option>
+            <option value="L_min">L/min</option>
+            <option value="m3_h">m³/h</option>
+          </select>
+        </div>
+        
+        <label for="orifice-p">Required Pressure Drop (ΔP):</label>
+        <div class="input-group">
+          <input type="number" id="orifice-p" step="0.1" placeholder="e.g., 1">
+          <select id="orifice-p-unit">
+            <option value="bar">Bar</option>
+            <option value="psi">psi</option>
+            <option value="mpa">MPa</option>
+          </select>
+        </div>
+        
+        <label for="orifice-cd">Discharge Coefficient (Cd):</label>
+        <div class="note">* Default 0.62 for standard sharp-edged orifice in pipes.</div>
+        <input class="single-input" type="number" id="orifice-cd" value="0.62" step="0.01">
+        
+        <button class="calc-btn" onclick="calculateOrifice()">Calculate Orifice Diameter</button>
+        <div class="result" id="result-box-orifice">Waiting for calculation...</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
